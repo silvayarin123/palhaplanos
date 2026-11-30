@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f3f1">
+  <title>Meus quinze. | Palha Debutantes</title>
+  <meta name="description" content="Escolha fotografia, vídeo ou os dois, personalize sua coleção de 15 anos e peça um orçamento à Palha.">
+  <link rel="canonical" href="https://palhaplanos.vercel.app/debutante">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Palha Debutantes">
+  <meta property="og:url" content="https://palhaplanos.vercel.app/debutante">
+  <meta property="og:title" content="Meus quinze. | Palha Debutantes">
+  <meta property="og:description" content="Fotografia e vídeo para sua festa de 15 anos. Escolha a cobertura e monte sua proposta.">
+  <meta property="og:image" content="https://palhaplanos.vercel.app/assets/debutante/capa-15-anos.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Meus quinze. Palha Debutantes — fotografia e vídeo para festas de 15 anos.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meus quinze. | Palha Debutantes">
+  <meta name="twitter:description" content="Personalize a cobertura de fotografia e vídeo dos seus 15 anos.">
+  <meta name="twitter:image" content="https://palhaplanos.vercel.app/assets/debutante/capa-15-anos.jpg">
+  <link rel="stylesheet" href="/assets/debutante/proposta.css">
+  <script defer src="/assets/debutante/proposta.js"></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#colecoes">Ir para as coleções</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Palha Debutantes, início">
+        <span>PALHA</span><small>DEBUTANTES</small>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="nav-text" href="#colecoes">Coleções</a>
+        <a class="nav-button" href="#personalizar">Meu orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="kicker"><span></span>Fotografia e vídeo</p>
+        <h1 id="titulo">Meus <br><em>quinze.</em></h1>
+        <p class="intro">O abraço antes da entrada, a primeira volta da valsa e a pista cheia de amigos. Como você quer lembrar da sua festa?</p>
+        <a class="button primary" href="#colecoes">Escolher minha cobertura</a>
+      </div>
+      <div class="hero-art">
+        <img src="/assets/debutante/bolo-15.webp" width="960" height="960" fetchpriority="high" alt="Bolo rosa com laços de cetim vinho e duas velas acesas formando o número 15.">
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="colecoes" aria-labelledby="colecoes-titulo">
+        <div class="section-heading">
+          <div><p class="kicker">Cobertura da festa</p><h2 id="colecoes-titulo">As coleções</h2></div>
+          <fieldset class="formats" aria-label="Formato da cobertura">
+            <label><input type="radio" name="formato" value="combo" checked><span>Foto e vídeo</span></label>
+            <label><input type="radio" name="formato" value="foto"><span>Só foto</span></label>
+            <label><input type="radio" name="formato" value="video"><span>Só vídeo</span></label>
+          </fieldset>
+        </div>
+        <div class="cards" id="cards"></div>
+        <noscript><p>Converse com a Palha para montar sua cobertura. <a href="https://wa.me/5543996769373">Solicitar orçamento no WhatsApp</a></p></noscript>
+      </section>
+      <section id="personalizar" aria-labelledby="proposta-titulo">
+        <div class="section-heading"><div><p class="kicker">Personalização</p><h2 id="proposta-titulo">Sua proposta</h2></div></div>
+        <div class="builder">
+          <form id="formulario">
+            <fieldset><legend>O que mais você quer guardar?</legend><div class="extras" id="extras"></div></fieldset>
+            <fieldset class="event"><legend>Sobre a festa</legend>
+              <div class="fields">
+                <label>Nome da debutante<input type="text" name="debutante" required maxlength="100" placeholder="Primeiro nome" autocomplete="off"></label>
+                <label>Data da festa<input type="date" name="data" required></label>
+                <label>Local ou cidade<input type="text" name="local" required maxlength="140" placeholder="Ex.: Londrina, PR"></label>
+                <label>Número de convidados<input type="number" name="convidados" min="1" max="10000" required placeholder="Ex.: 100"></label>
+              </div>
+            </fieldset>
+          </form>
+          <aside class="summary" aria-label="Resumo da proposta">
+            <p class="kicker">Resumo da proposta</p>
+            <h3 id="resumo-nome">Brave</h3>
+            <p id="resumo-formato">Foto e vídeo</p>
+            <dl><div><dt>Adicionais</dt><dd id="resumo-extras">Nenhum selecionado</dd></div><div><dt>Investimento</dt><dd id="resumo-preco">Sob consulta</dd></div></dl>
+            <button class="button send" type="submit" form="formulario">Pedir orçamento no WhatsApp</button>
+            <p class="note">Você pode revisar a mensagem antes de enviá-la à Palha.</p>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-row"><a class="brand" href="#inicio" aria-label="Palha Debutantes, início"><span>PALHA</span><small>DEBUTANTES</small></a><a class="back" href="#inicio">Voltar ao início</a></div></footer>
+  <div class="sr" role="status" id="avisos"></div>
+</body>
+</html>
