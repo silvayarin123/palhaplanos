@@ -144,6 +144,71 @@ noscript a {text-decoration: underline}
   .formats span {padding-inline: .45rem}
   .fields {grid-template-columns: 1fr}
 }
+@property --neon-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.card {
+  --neon-phase: -.4s;
+  --neon-trail: #ba477d;
+  --neon-edge: #ff88b4;
+  --neon-tip: #fff0ce;
+}
+.card:nth-child(2) {--neon-phase: -2.3s; --entry-delay: 90ms}
+.card:nth-child(3) {--neon-phase: -4.2s; --entry-delay: 180ms}
+.card.selected {--neon-trail: #df558e; --neon-edge: #ffaccc; --neon-tip: #fff7e1}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .card::before,.card::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    padding: 3px;
+    pointer-events: none;
+    background: conic-gradient(from var(--neon-angle), transparent 0deg 244deg,
+      var(--neon-trail) 286deg, var(--neon-edge) 317deg, var(--neon-tip) 333deg,
+      var(--neon-edge) 338deg, transparent 352deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .card::after {inset: -5px; padding: 5px; opacity: .32; filter: blur(2px)}
+}
+@keyframes neon-lap {
+  to {--neon-angle: 360deg}
+}
+@keyframes enter-section {
+  from {opacity: .12; transform: translate(var(--entry-x,0),var(--entry-y,24px)) scale(var(--entry-scale,1))}
+  to {opacity: 1; transform: none}
+}
+@keyframes pass-light {
+  from {transform: scaleX(0); opacity: .3}
+  65% {opacity: 1}
+  to {transform: scaleX(1); opacity: 0}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card::before,.card::after {animation: neon-lap 6s linear var(--neon-phase) infinite paused}
+  .card.in-view::before,.card.in-view::after {animation-play-state: running}
+  .hero-copy {--entry-x: -18px; --entry-y: 0}
+  .hero-art {--entry-y: 12px; --entry-scale: .97; --entry-delay: 90ms}
+  .summary {--entry-delay: 85ms}
+  .has-entered {animation: enter-section 620ms cubic-bezier(.2,.7,.25,1) var(--entry-delay,0ms) backwards}
+  .has-entered:focus-within {animation: none}
+  .section-heading {position: relative}
+  .section-heading.has-entered::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #cb7395 75%, #ffc0cd);
+    transform-origin: left;
+    animation: pass-light .95s ease-out both;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior: auto}
   * {transition: none !important}

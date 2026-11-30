@@ -26,6 +26,16 @@ const cards = document.getElementById('cards');
 const extras = document.getElementById('extras');
 const form = document.getElementById('formulario');
 const notices = document.getElementById('avisos');
+const motionObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const node = entry.target;
+    node.classList.toggle('in-view', entry.isIntersecting);
+    if (entry.isIntersecting) {
+      node.classList.add('has-entered');
+      if (!node.classList.contains('card')) motionObserver.unobserve(node);
+    }
+  }
+}, { threshold: 0.06 }) : null;
 
 function element(tag, className, text) {
   const item = document.createElement(tag);
@@ -51,6 +61,7 @@ function details(plan, mode) {
 }
 function renderCards() {
   const mode = formats[formatId];
+  for (const card of cards.children) motionObserver?.unobserve(card);
   cards.replaceChildren();
   for (const [id, plan] of Object.entries(collections)) {
     const card = element('article', 'card');
@@ -69,6 +80,7 @@ function renderCards() {
     const price = element('p', 'plan-price', displayPrice(mode.prices[id]));
     card.append(heading, price, element('p', 'guests', 'Até ' + guests + ' convidados'), list, button);
     cards.append(card);
+    motionObserver?.observe(card);
   }
   markSelection();
 }
@@ -185,3 +197,5 @@ form.addEventListener('submit', event => {
 renderCards();
 renderExtras();
 refreshSummary();
+document.querySelectorAll('.hero-copy, .hero-art, .section-heading, .builder > *')
+  .forEach(node => motionObserver?.observe(node));
