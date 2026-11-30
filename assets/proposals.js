@@ -1,0 +1,158 @@
+(() => {
+  'use strict';
+
+  const catalog = JSON.parse(document.getElementById('proposal-catalog').textContent);
+  const modeNames = { combo: 'Foto e vídeo', video: 'Vídeo' };
+  const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const formatPrice = value => value === null ? 'Sob consulta' : currency.format(value);
+  const selectedExtras = new Set();
+  let mode = catalog.defaultMode;
+  let selected = 'brave';
+
+  const cards = [...document.querySelectorAll('[data-plan]')];
+  const options = document.getElementById('extra-options');
+  const status = document.getElementById('selection-status');
+  const dock = document.querySelector('.quote-dock');
+
+  function availableExtras() {
+    return catalog.extras.filter(extra => !extra.modes || extra.modes.includes(mode));
+  }
+
+  function quote() {
+    const plan = catalog.plans[mode][selected];
+    const extras = availableExtras().filter(extra => selectedExtras.has(extra.id) && !plan.included.includes(extra.id));
+    const pending = extras.some(extra => extra.price === null);
+    const total = plan.price + extras.reduce((sum, extra) => sum + (extra.price ?? 0), 0);
+    return { plan, extras, pending, total };
+  }
+
+  function create(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function renderPlans() {
+    for (const card of cards) {
+      const id = card.dataset.plan;
+      const plan = catalog.plans[mode][id];
+      const active = id === selected;
+      card.classList.toggle('selected', active);
+      card.querySelector('.plan-price').textContent = formatPrice(plan.price);
+      card.querySelector('.guests').textContent = 'Até ' + plan.guests + ' convidados';
+      const list = card.querySelector('.plan-items');
+      list.replaceChildren(...plan.items.map(text => create('li', '', text)));
+      const button = card.querySelector('[data-choose]');
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', plan.name + (active ? ', plano selecionado' : ', escolher plano'));
+      button.textContent = active ? 'Plano selecionado' : 'Escolher ' + plan.name;
+    }
+  }
+
+  function renderExtras() {
+    const plan = catalog.plans[mode][selected];
+    options.replaceChildren();
+    for (const extra of availableExtras()) {
+      const included = plan.included.includes(extra.id);
+      const label = create('label', 'extra' + (included ? ' included' : ''));
+      const checkbox = create('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = extra.id;
+      checkbox.checked = included || selectedExtras.has(extra.id);
+      checkbox.disabled = included;
+      label.append(checkbox, create('span', 'extra-name', extra.name), create('span', 'extra-price', included ? 'Já incluso' : formatPrice(extra.price)));
+      options.append(label);
+    }
+  }
+
+  function message(current) {
+    const lines = [
+      catalog.greeting,
+      '',
+      '*Cobertura:* ' + modeNames[mode],
+      '*Plano:* ' + current.plan.name,
+      '*Valor do plano:* ' + formatPrice(current.plan.price),
+      '',
+      '*O plano inclui:*',
+      ...current.plan.items.map(item => '• ' + item),
+      '',
+      '*Extras escolhidos:*',
+      ...(current.extras.length ? current.extras.map(extra => '• ' + extra.name + ' — ' + formatPrice(extra.price)) : ['Nenhum extra adicionado.']),
+      '',
+      '*' + (current.pending ? 'Subtotal dos itens com preço' : 'Total') + ':* ' + formatPrice(current.total)
+    ];
+    if (current.pending) lines.push('Gostaria de consultar o valor do álbum de fotos.');
+    return lines.join('\n');
+  }
+
+  function renderSummary() {
+    const current = quote();
+    const chosenName = current.plan.name + ' · ' + modeNames[mode];
+    document.getElementById('selection-name').textContent = chosenName;
+    document.getElementById('selection-base').textContent = formatPrice(current.plan.price);
+    document.getElementById('selection-total').textContent = formatPrice(current.total);
+    document.getElementById('total-label').textContent = current.pending ? 'Subtotal' : 'Total';
+    document.getElementById('dock-plan').textContent = chosenName;
+    document.getElementById('dock-total').textContent = formatPrice(current.total);
+    document.getElementById('dock-total-label').textContent = current.pending ? 'Subtotal' : 'Total';
+    document.getElementById('pending-price').hidden = !current.pending;
+    document.getElementById('no-extras').hidden = current.extras.length > 0;
+    const rows = current.extras.map(extra => {
+      const row = create('li');
+      row.append(create('span', '', extra.name), create('span', '', formatPrice(extra.price)));
+      return row;
+    });
+    document.getElementById('selected-extras').replaceChildren(...rows);
+    const link = new URL('https://wa.me/5543996769373');
+    link.searchParams.set('text', message(current));
+    document.getElementById('whatsapp').href = link.href;
+  }
+
+  document.querySelector('.coverage').addEventListener('change', event => {
+    if (!catalog.plans[event.target.value]) return;
+    mode = event.target.value;
+    renderPlans();
+    renderExtras();
+    renderSummary();
+    status.textContent = modeNames[mode] + ', plano ' + catalog.plans[mode][selected].name + ' selecionado.';
+  });
+
+  document.querySelector('.plans').addEventListener('click', event => {
+    const button = event.target.closest('[data-choose]');
+    if (!button) return;
+    selected = button.dataset.choose;
+    renderPlans();
+    renderExtras();
+    renderSummary();
+    status.textContent = 'Plano ' + catalog.plans[mode][selected].name + ' selecionado. O botão do WhatsApp já está atualizado.';
+  });
+
+  options.addEventListener('change', event => {
+    if (event.target.type !== 'checkbox' || event.target.disabled) return;
+    if (event.target.checked) selectedExtras.add(event.target.value);
+    else selectedExtras.delete(event.target.value);
+    renderSummary();
+    status.textContent = 'Seleção atualizada. ' + document.getElementById('dock-total-label').textContent + ' ' + document.getElementById('dock-total').textContent;
+  });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--dock-height', dock.getBoundingClientRect().height + 'px');
+    }).observe(dock);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('in-view', entry.isIntersecting);
+        if (entry.isIntersecting) entry.target.classList.add('has-entered');
+      }
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.plan, .hero, .extras-layout').forEach(node => observer.observe(node));
+  }
+
+  renderPlans();
+  renderExtras();
+  renderSummary();
+})();
