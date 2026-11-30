@@ -1,9 +1,9 @@
 'use strict';
 
 const formats = {
-  combo: { name: 'Foto e vídeo', photo: true, film: true },
-  foto: { name: 'Só foto', photo: true, film: false },
-  video: { name: 'Só vídeo', photo: false, film: true }
+  combo: { name: 'Foto e vídeo', photo: true, film: true, prices: { anchor: 5500, brave: 7000, love: 9000 } },
+  foto: { name: 'Só foto', photo: true, film: false, prices: { anchor: null, brave: null, love: null } },
+  video: { name: 'Só vídeo', photo: false, film: true, prices: { anchor: 2950, brave: 3750, love: 5250 } }
 };
 const collections = {
   anchor: { name: 'Anchor', guests: 75, filmGuests: 60, people: 1, photos: '500', film: '5 minutos', reels: 1, session: false, album: false },
@@ -11,11 +11,13 @@ const collections = {
   love: { name: 'Love', guests: 150, filmGuests: 150, people: 2, photos: '1.000', film: '15 minutos', reels: 2, session: true, album: true }
 };
 const options = [
-  { id: 'ensaio', name: 'Ensaio pré-15' },
-  { id: 'album', name: 'Álbum de fotos', requires: 'photo' },
-  { id: 'valsa', name: 'Valsa e homenagens na íntegra', requires: 'film' },
-  { id: 'pendrive', name: 'Pendrive com caixa de madeira' }
+  { id: 'ensaio', name: 'Ensaio pré-15', price: 1550 },
+  { id: 'album', name: 'Álbum de fotos', requires: 'photo', price: null },
+  { id: 'valsa', name: 'Valsa e homenagens na íntegra', requires: 'film', price: 1000 },
+  { id: 'pendrive', name: 'Pendrive com caixa de madeira', price: 250 }
 ];
+const priceFormat = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const displayPrice = value => value === null ? 'Sob consulta' : priceFormat.format(value);
 
 let formatId = 'combo';
 let collectionId = 'brave';
@@ -64,7 +66,8 @@ function renderCards() {
     const button = element('button', 'choose');
     button.dataset.collection = id;
     button.type = 'button';
-    card.append(heading, element('p', 'guests', 'Até ' + guests + ' convidados'), list, button);
+    const price = element('p', 'plan-price', displayPrice(mode.prices[id]));
+    card.append(heading, price, element('p', 'guests', 'Até ' + guests + ' convidados'), list, button);
     cards.append(card);
   }
   markSelection();
@@ -100,15 +103,30 @@ function renderExtras() {
     control.disabled = fixed;
     control.checked = fixed || requested.has(option.id);
     label.append(control, element('span', '', option.name));
-    if (fixed) label.append(element('span', 'included', 'Já incluso'));
+    label.append(element('span', 'extra-price', fixed ? 'Já incluso' : displayPrice(option.price)));
     extras.append(label);
   }
 }
+function quote() {
+  const base = formats[formatId].prices[collectionId];
+  const additions = chosenOptions();
+  const amounts = [base, ...additions.map(option => option.price)];
+  const known = amounts.filter(amount => amount !== null);
+  const total = known.length ? known.reduce((sum, amount) => sum + amount, 0) : null;
+  const label = total !== null && known.length < amounts.length ? 'Subtotal dos itens com preço' : 'Total';
+  return { base, additions, total, label };
+}
+function optionLine(option) {
+  return option.name + ' — ' + displayPrice(option.price);
+}
 function refreshSummary() {
-  const names = chosenOptions().map(option => option.name);
+  const current = quote();
   document.getElementById('resumo-nome').textContent = collections[collectionId].name;
   document.getElementById('resumo-formato').textContent = formats[formatId].name;
-  document.getElementById('resumo-extras').textContent = names.join(' · ') || 'Nenhum selecionado';
+  document.getElementById('resumo-base').textContent = displayPrice(current.base);
+  document.getElementById('resumo-extras').textContent = current.additions.map(optionLine).join('\n') || 'Nenhum selecionado';
+  document.getElementById('rotulo-total').textContent = current.label;
+  document.getElementById('resumo-preco').textContent = displayPrice(current.total);
 }
 document.querySelector('.formats').addEventListener('change', event => {
   formatId = event.target.value;
@@ -146,7 +164,7 @@ form.addEventListener('submit', event => {
   if (!form.reportValidity()) return;
   const fields = new FormData(form);
   const [year, month, day] = fields.get('data').split('-');
-  const chosen = chosenOptions();
+  const current = quote();
   const lines = [
     'Olá, Palha! Gostaria de um orçamento para uma festa de 15 anos.',
     '',
@@ -155,9 +173,9 @@ form.addEventListener('submit', event => {
     '*Local ou cidade:* ' + fields.get('local').trim(),
     '*Convidados:* ' + fields.get('convidados'),
     '*Cobertura:* ' + formats[formatId].name,
-    '*Coleção:* ' + collections[collectionId].name,
-    '*Adicionais:* ' + (chosen.map(option => option.name).join(', ') || 'Nenhum'),
-    '*Investimento:* ' + document.getElementById('resumo-preco').textContent
+    '*Coleção:* ' + collections[collectionId].name + ' — ' + displayPrice(current.base),
+    '*Adicionais:* ' + (current.additions.map(optionLine).join('\n') || 'Nenhum'),
+    '*' + current.label + ':* ' + displayPrice(current.total)
   ];
   const url = new URL('https://wa.me/5543996769373');
   url.searchParams.set('text', lines.join('\n'));

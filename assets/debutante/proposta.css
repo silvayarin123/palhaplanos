@@ -66,6 +66,18 @@ fieldset {border: 0; padding: 0; margin: 0; min-width: 0}
 .card-head h3,.summary h3 {font-size: clamp(2.5rem,3.4vw,3.4rem); line-height: 1; letter-spacing: -.05em}
 .card-head img {width: 49px; height: 49px; object-fit: contain; opacity: .82; mix-blend-mode: multiply}
 .selected .card-head img {filter: grayscale(1) invert(1); mix-blend-mode: screen}
+.plan-price {
+  align-self: stretch;
+  margin: 2px 0 14px;
+  padding: .5rem .75rem;
+  border-left: 3px solid var(--rose);
+  background: #f2e1e6;
+  color: var(--plum);
+  font: 600 clamp(1.7rem,2.45vw,2.4rem)/1.15 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em;
+}
+.selected .plan-price {background: #fae9ed; border-left-color: #d593a9}
 .guests {font-size: .9rem; line-height: 1.4; color: var(--muted); padding-bottom: 1rem; border-bottom: 1px solid var(--line)}
 .selected .guests,.selected .features {color: #f3e5e9}
 .selected .guests {border-color: #805971}
@@ -82,7 +94,7 @@ fieldset {border: 0; padding: 0; margin: 0; min-width: 0}
 legend {font-size: clamp(1.65rem,2.3vw,2.2rem); line-height: 1.12; letter-spacing: -.035em; margin: 0 0 1rem}
 .extras label {display: flex; align-items: center; gap: .7rem; border-bottom: 1px solid var(--line); padding: .8rem 0; cursor: pointer}
 .extras input {width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--plum)}
-.extras .included {margin-left: auto; color: var(--rose); font-size: .8rem; font-weight: 600}
+.extra-price {margin-left: auto; color: var(--rose); font-size: .9rem; font-weight: 600; text-align: right; white-space: nowrap}
 .event {margin-top: 2rem}
 .fields {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem}
 .fields label {display: grid; gap: 5px; color: var(--muted); font-weight: 600; font-size: .9rem; min-width: 0}
@@ -94,6 +106,8 @@ legend {font-size: clamp(1.65rem,2.3vw,2.2rem); line-height: 1.12; letter-spacin
 .summary dl div {display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding: .85rem 0; border-top: 1px solid #805971}
 .summary dt,.note {color: #ebd6de}
 .summary dd {text-align: right; max-width: 65%}
+#resumo-extras {white-space: pre-line}
+.quote-total dd {color: #fff1f5; font: 600 clamp(1.5rem,2.3vw,2rem)/1.1 var(--serif); white-space: nowrap}
 .send {border: 0; width: 100%; min-height: 50px; padding: .8rem; background: #f3dce3; color: var(--plum)}
 .send:hover {background: white}
 .note {font-size: .88rem; margin-top: .85rem}
