@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f4f0">
   <meta name="description" content="Escolha a cobertura do seu casamento e monte seu orçamento de fotografia e vídeo.">
-  <title>Plano Foto e Vídeo | Palha Weddings</title>
-  <link rel="canonical" href="https://palhaplanos.vercel.app/">
+  <title>Foto e vídeo ou Vídeo | Palha Weddings</title>
+  <link rel="canonical" href="https://palhaplanos.vercel.app/foto-video">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Palha Weddings">
-  <meta property="og:url" content="https://palhaplanos.vercel.app/">
-  <meta property="og:title" content="Plano Foto e Vídeo | Palha Weddings">
+  <meta property="og:url" content="https://palhaplanos.vercel.app/foto-video">
+  <meta property="og:title" content="Foto e vídeo ou Vídeo | Palha Weddings">
   <meta property="og:description" content="Escolha a cobertura do seu casamento e monte seu orçamento de fotografia e vídeo.">
   <meta property="og:image" content="https://palhaplanos.vercel.app/assets/plano-foto-video-card.jpg">
   <meta property="og:image:secure_url" content="https://palhaplanos.vercel.app/assets/plano-foto-video-card.jpg">
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="628">
   <meta property="og:image:alt" content="Palha Weddings — Plano Foto e Vídeo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Plano Foto e Vídeo | Palha Weddings">
+  <meta name="twitter:title" content="Foto e vídeo ou Vídeo | Palha Weddings">
   <meta name="twitter:description" content="Escolha a cobertura do seu casamento e monte seu orçamento de fotografia e vídeo.">
   <meta name="twitter:image" content="https://palhaplanos.vercel.app/assets/plano-foto-video-card.jpg">
   <meta name="twitter:image:alt" content="Palha Weddings — Plano Foto e Vídeo">
@@ -144,7 +144,33 @@
     @media (max-width:1120px){.collections{grid-template-columns:1fr}.config-layout{grid-template-columns:1fr}.summary{position:static}.hero h1{max-width:100%}}
     @media (max-width:820px){.shell{width:min(100% - 24px,1180px)}.nav{min-height:70px}.brand-main{font-size:27px}.hero{padding:28px 0 12px}.hero h1{font-size:32px}.panel,.summary,.package{padding:20px 18px}.fields{grid-template-columns:1fr}.pkg-head{align-items:center}.pkg-price{font-size:31px;padding:10px 10px 10px 7px}.pkg-name{font-size:31px}.pkg-art{width:49px;height:49px;flex-basis:49px}.mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;align-items:center;justify-content:space-between;gap:14px;background:#111;padding:12px 14px;border-radius:0;box-shadow:0 18px 36px rgba(0,0,0,.24)}.mobile-bar .small{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#cbc1b2}.mobile-bar strong{display:block;color:#fff;font-size:18px;line-height:1.1}.mobile-bar a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;background:#fff;color:#12110f;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.config{padding-bottom:120px}footer{padding-bottom:100px}}
     @media (max-width:380px){.pkg-head{gap:7px}.pkg-title{gap:6px}.pkg-art{width:43px;height:43px;flex-basis:43px}.pkg-name{font-size:28px}.pkg-price{font-size:28px;padding:9px 7px}.pkg-price sup,.pkg-price small{font-size:10px}.guest-pill{font-size:9px;letter-spacing:.025em;padding:10px 11px}.guest-pill strong{font-size:11px}}
-  </style>
+  
+.coverage-picker{position:sticky;top:74px;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px;margin-bottom:22px;border:2px solid var(--accent);background:var(--white);box-shadow:0 8px 25px #231a1715}
+.coverage-picker legend{float:left;margin-right:20px;font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:0}
+.coverage-picker .coverage-options{display:flex;gap:8px}
+.coverage-picker label{position:relative;cursor:pointer}
+.coverage-picker input{position:absolute;opacity:0;width:1px;height:1px}
+.coverage-picker span{display:block;min-width:145px;padding:15px 22px;border:2px solid var(--accent);font:700 16px/1.2 var(--sans);text-align:center;color:var(--ink);background:var(--paper)}
+.coverage-picker input:checked+span{background:var(--deep);border-color:var(--deep);color:white;box-shadow:0 4px 12px #231a1725}
+.coverage-picker input:checked+span::before{content:'✓ ';font-weight:900}
+.coverage-picker input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){.coverage-picker{top:70px;padding:12px;display:block}.coverage-picker legend{float:none;margin:0 0 10px}.coverage-picker .coverage-options{width:100%}.coverage-picker label{flex:1}.coverage-picker span{min-width:0;padding:14px 12px}}
+
+
+.collections{gap:26px}
+.package{border:2px solid #b9aa96;border-radius:12px;padding:26px 24px;box-shadow:0 9px 24px #21180f10}
+.package.active{border-color:#a89273;box-shadow:0 0 0 3px #a8927338,0 14px 32px #21180f22}
+.pkg-head{flex-wrap:wrap;row-gap:18px}
+.pkg-name{font-weight:600;font-size:42px}
+.pkg-price{width:100%;justify-content:flex-start;font-size:40px;padding:14px;border-radius:5px}
+.pkg-type{font-size:14px;margin-top:5px;letter-spacing:.07em}
+.guest-pill{font-size:12px}.guest-pill strong{font-size:14px}
+.items li{font-size:16px;line-height:1.5}
+.choose{font-size:14px;letter-spacing:.05em;border-radius:5px;min-height:52px}
+@media(min-width:981px){.collections{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.collections{grid-template-columns:1fr;gap:30px}.package{padding:24px 20px}.pkg-head{align-items:center}.pkg-price{font-size:38px}.pkg-name{font-size:40px}}
+@media(max-width:380px){.shell{width:calc(100% - 24px)}.package{padding:22px 16px}.coverage-picker span{font-size:15px;padding:14px 8px}}
+</style>
 </head>
 <body>
   <div class="topline"></div>
@@ -165,6 +191,11 @@
       <p class="subline">Selecione um plano, adicione apenas os opcionais desejados e envie tudo pronto no WhatsApp.</p>
     </section>
 
+<fieldset class="coverage-picker shell" aria-label="Formato da cobertura">
+<legend>Escolha sua cobertura</legend><div class="coverage-options">
+<label><input type="radio" name="cobertura" value="combo" checked><span>Foto e vídeo</span></label>
+<label><input type="radio" name="cobertura" value="video"><span>Vídeo</span></label>
+</div></fieldset>
     <section class="packages shell" aria-labelledby="pacotes-title">
       <h2 id="pacotes-title" style="position:absolute;left:-9999px">Pacotes Palha Weddings</h2>
       <div class="collections">
@@ -317,6 +348,12 @@
         brave:{name:'Brave',price:7000,guests:100},
         love:{name:'Love',price:9000,guests:150}
       };
+
+      const coverageCatalog={"combo":{"anchor":{"items":["1 videomaker e 1 fotógrafo","1 teaser de 5 minutos","1 reels de 1 minuto","Making of da noiva","Cerimônia e festa","500 fotos em alta resolução","Entrega via link"],"guests":75},"brave":{"items":["2 videomakers e 2 fotógrafos","1 teaser de 8 a 10 minutos","2 reels de 1 minuto","Uso de drone","Making of dos noivos","Cerimônia e festa","Pré-wedding incluso","800 fotos em alta resolução","Entrega via internet"],"guests":100},"love":{"items":["2 videomakers e 2 fotógrafos","1 teaser de 15 minutos","2 reels de 1 minuto","Uso de drone","Gravação em 4K","Making of dos noivos","Cerimônia e festa","Pré-wedding incluso","Álbum de fotos","1.000 fotos em alta resolução","Entrega via internet"],"guests":150}},"video":{"anchor":{"items":["1 videomaker","1 teaser de 5 minutos","1 reel de 1 minuto","Making of da noiva","Cerimônia e festa","Entrega via link"],"guests":60},"brave":{"items":["2 videomakers","1 teaser de 8 a 10 minutos","2 reels de 1 minuto","Imagens com drone","Making of dos noivos","Cerimônia e festa","Pré-wedding","Entrega via link"],"guests":100},"love":{"items":["2 videomakers","1 teaser de 15 minutos","2 reels de 1 minuto","Imagens com drone","Gravação em 4K","Making of dos noivos","Cerimônia e festa","Pré-wedding","Entrega via link"],"guests":150}}};
+      const coveragePrices={combo:{anchor:5500,brave:7000,love:9000},video:{anchor:2950,brave:3750,love:5250}};
+      let coverage=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')==='/video'?'video':'combo';
+      function coverageName(){return coverage==='video'?'Vídeo':'Foto e vídeo';}
+
       const extras={
         prewedding:{name:'Pré-wedding',price:1550},
         brutos:{name:'Arquivos brutos',price:150},
@@ -333,6 +370,25 @@
       let chosen=[];
 
       function render(){
+        for(const [id,plan] of Object.entries(packages)){
+          plan.price=coveragePrices[coverage][id];
+          plan.guests=coverageCatalog[coverage][id].guests;
+        }
+        document.querySelectorAll('[data-package]').forEach(card=>{
+          const id=card.dataset.package;
+          card.querySelector('.pkg-type').textContent=coverageName();
+          card.querySelector('.pkg-price').textContent=fmt(packages[id].price);
+          card.querySelector('.guest-pill strong').textContent='até '+packages[id].guests+' convidados';
+          const features=card.querySelector('.items');
+          features.replaceChildren();
+          for(const text of coverageCatalog[coverage][id].items){
+            const item=document.createElement('li');
+            item.textContent=text;
+            features.append(item);
+          }
+        });
+        document.querySelectorAll('input[name="cobertura"]').forEach(input=>{input.checked=input.value===coverage;});
+
         const p=packages[selected];
         document.querySelectorAll('[data-package]').forEach(card=>{
           const active=card.dataset.package===selected;
@@ -351,7 +407,7 @@
         chosen=inputs.filter(el=>el.checked&&!el.disabled).map(el=>extras[el.value]);
         currentTotal=p.price+chosen.reduce((sum,item)=>sum+item.price,0);
         document.getElementById('selected-name').textContent=p.name;
-        document.getElementById('selected-desc').textContent=`Foto + vídeo · Até ${p.guests} convidados`;
+        document.getElementById('selected-desc').textContent=`${coverageName()} · Até ${p.guests} convidados`;
         document.getElementById('package-value').textContent=fmt(p.price);
         document.getElementById('total-value').textContent=fmt(currentTotal);
         document.getElementById('mobile-name').textContent=p.name;
@@ -413,6 +469,7 @@
           `*Data do evento:* ${formattedDate}`,
           `*Local:* ${clean(document.getElementById('local').value)}`,
           `*Convidados:* ${clean(document.getElementById('convidados').value)}`,
+          `*Cobertura:* ${coverageName()}`,
           `*Pacote:* ${p.name} — ${fmt(p.price)}`
         ];
         if(chosen.length){
@@ -422,6 +479,11 @@
         lines.push(`*Total:* ${fmt(currentTotal)}`);
         const url='https://wa.me/5543996769373?text='+encodeURIComponent(lines.join('\n'));
         window.open(url,'_blank','noopener,noreferrer');
+      });
+
+      document.querySelector('.coverage-picker').addEventListener('change',event=>{
+        coverage=event.target.value;
+        render();
       });
       render();
       updateSubmit();

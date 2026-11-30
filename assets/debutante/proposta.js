@@ -2,8 +2,7 @@
 
 const formats = {
   combo: { name: 'Foto e vídeo', photo: true, film: true, prices: { anchor: 5500, brave: 7000, love: 9000 } },
-  foto: { name: 'Só foto', photo: true, film: false, prices: { anchor: null, brave: null, love: null } },
-  video: { name: 'Só vídeo', photo: false, film: true, prices: { anchor: 2950, brave: 3750, love: 5250 } }
+  video: { name: 'Vídeo', photo: false, film: true, prices: { anchor: 2950, brave: 3750, love: 5250 } }
 };
 const collections = {
   anchor: { name: 'Anchor', guests: 75, filmGuests: 60, people: 1, photos: '500', film: '5 minutos', reels: 1, session: false, album: false },
