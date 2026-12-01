@@ -2,7 +2,7 @@
   'use strict';
 
   const catalog = JSON.parse(document.getElementById('proposal-catalog').textContent);
-  const modeNames = { combo: 'Foto e vídeo', video: 'Vídeo' };
+  const modeNames = { combo: 'Foto e vídeo', foto: 'Foto', video: 'Vídeo' };
   const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const formatPrice = value => value === null ? 'Sob consulta' : currency.format(value);
   const selectedExtras = new Set();

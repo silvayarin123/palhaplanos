@@ -50,7 +50,7 @@ a,button,input {-webkit-tap-highlight-color: transparent}
 .coverage-bar {position: sticky; top: 0; z-index: 20; background: var(--selected); color: var(--selected-text); border-block: 1px solid var(--accent); padding: 14px 0; box-shadow: 0 5px 18px #00000012}
 .coverage {display: flex; align-items: center; justify-content: center; gap: 26px; margin: 0; padding: 0; border: 0; min-width: 0}
 .coverage legend {float: left; font-size: .95rem; font-weight: 600; margin-right: 26px; padding: 0}
-.coverage-options {display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; width: 350px; max-width: 100%}
+.coverage-options {display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; width: 500px; max-width: 100%; align-items: stretch}
 .coverage label {position: relative; cursor: pointer}
 .coverage input {position: absolute; opacity: 0; width: 1px; height: 1px}
 .coverage span {display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: 1px solid #ffffff80; background: transparent; color: var(--selected-text); border-radius: 4px; font-size: 1rem; font-weight: 600}
@@ -230,3 +230,6 @@ html {scroll-padding-bottom: calc(var(--dock-height) + 20px)}
 
 .debutante .logo-frame {aspect-ratio: 2172 / 724}
 .debutante .logo-frame img {position: static; width: 100%; height: auto}
+
+.coverage span {height: 100%; line-height: 1.25; text-align: center}
+@media (max-width: 760px) {.coverage-options {max-width: 500px}.coverage span {padding: 12px 8px; font-size: .94rem}}
