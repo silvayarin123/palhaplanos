@@ -47,16 +47,17 @@ a,button,input {-webkit-tap-highlight-color: transparent}
 .logo-frame img {position: absolute; width: 123%; max-width: none; height: auto; left: -11.787%; top: -52.301%}
 .hero h1 {font-size: clamp(2.8rem,5.8vw,4.7rem); letter-spacing: -.045em; line-height: 1.08; margin-bottom: 12px}
 .hero p {color: var(--muted); font-size: 1rem; line-height: 1.65}
-.coverage-bar {position: sticky; top: 0; z-index: 20; background: var(--paper); border-block: 1px solid var(--line); padding: 14px 0}
+.coverage-bar {position: sticky; top: 0; z-index: 20; background: var(--selected); color: var(--selected-text); border-block: 1px solid var(--accent); padding: 14px 0; box-shadow: 0 5px 18px #00000012}
 .coverage {display: flex; align-items: center; justify-content: center; gap: 26px; margin: 0; padding: 0; border: 0; min-width: 0}
 .coverage legend {float: left; font-size: .95rem; font-weight: 600; margin-right: 26px; padding: 0}
 .coverage-options {display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; width: 350px; max-width: 100%}
 .coverage label {position: relative; cursor: pointer}
 .coverage input {position: absolute; opacity: 0; width: 1px; height: 1px}
-.coverage span {display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: 1px solid var(--accent); background: var(--card); border-radius: 4px; font-size: 1rem; font-weight: 600}
-.coverage input:checked + span {color: var(--selected-text); background: var(--selected); border-color: var(--selected); box-shadow: 0 3px 8px #00000012}
+.coverage span {display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: 1px solid #ffffff80; background: transparent; color: var(--selected-text); border-radius: 4px; font-size: 1rem; font-weight: 600}
+.coverage input:checked + span {color: var(--selected); background: var(--selected-text); border-color: var(--selected-text); box-shadow: 0 3px 8px #00000020}
 .coverage input:checked + span::before {content: '✓'; margin-right: 8px}
-.coverage input:focus-visible + span {outline: 3px solid var(--accent); outline-offset: 3px}
+.coverage input:focus-visible + span {outline: 3px solid var(--selected-text); outline-offset: 3px}
+.coverage label:hover span {border-color: var(--selected-text)}
 .plans-section {padding-top: 30px}
 .section-heading {display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px}
 .section-heading h2 {font-size: clamp(2rem,3.5vw,2.8rem); letter-spacing: -.04em; line-height: 1.15}
