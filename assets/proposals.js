@@ -62,7 +62,9 @@
       if (extra.quantity) {
         quantityErrors.delete(extra.id);
         const row = create('div', 'extra quantity-extra');
+        const description = create('div', 'quantity-description');
         const label = create('label', 'extra-name', extra.name);
+        const controls = create('div', 'quantity-controls');
         const input = create('input', 'extra-quantity');
         input.type = 'number';
         input.id = 'quantity-' + extra.id;
@@ -77,10 +79,21 @@
         input.setAttribute('aria-describedby', 'error-' + extra.id);
         input.setAttribute('aria-invalid', 'false');
         label.htmlFor = input.id;
+        const decrease = create('button', 'quantity-button', '−');
+        decrease.type = 'button';
+        decrease.dataset.quantityAction = 'decrease';
+        decrease.setAttribute('aria-label', 'Diminuir horas extras');
+        decrease.disabled = Number(input.value) === 0;
+        const increase = create('button', 'quantity-button', '+');
+        increase.type = 'button';
+        increase.dataset.quantityAction = 'increase';
+        increase.setAttribute('aria-label', 'Aumentar horas extras');
+        description.append(label, create('span', 'extra-price', formatPrice(extra.price) + ' por hora'));
+        controls.append(decrease, input, increase);
         const error = create('p', 'quantity-error', 'Use um número inteiro de horas, a partir de 0.');
         error.id = 'error-' + extra.id;
         error.hidden = true;
-        row.append(label, create('span', 'extra-price', formatPrice(extra.price) + '/hora'), input, error);
+        row.append(description, controls, error);
         options.append(row);
         continue;
       }
@@ -182,7 +195,7 @@
         Number.isSafeInteger(amount * extra.price) &&
         Number.isSafeInteger(quote().total - (quantities.get(extra.id) ?? 0) * extra.price + amount * extra.price);
       input.setAttribute('aria-invalid', String(!valid));
-      input.parentElement.querySelector('.quantity-error').hidden = valid;
+      input.closest('.quantity-extra').querySelector('.quantity-error').hidden = valid;
       if (!valid) {
         quantityErrors.add(extra.id);
         renderSummary();
@@ -191,6 +204,7 @@
       }
       quantityErrors.delete(extra.id);
       quantities.set(extra.id, amount);
+      input.closest('.quantity-extra').querySelector('[data-quantity-action="decrease"]').disabled = amount === 0;
       if (event.type === 'change') input.value = String(amount);
     } else if (input.type === 'checkbox') {
       if (input.checked) selectedExtras.add(input.value);
@@ -204,6 +218,16 @@
   options.addEventListener('change', updateExtras);
   options.addEventListener('input', event => {
     if (event.target.type === 'number') updateExtras(event);
+  });
+  options.addEventListener('click', event => {
+    const button = event.target.closest('[data-quantity-action]');
+    if (!button || button.disabled) return;
+    const input = button.closest('.quantity-extra').querySelector('.extra-quantity');
+    const entered = Number(input.value);
+    const current = Number.isSafeInteger(entered) && entered >= 0 ? entered : (quantities.get(input.dataset.extra) ?? 0);
+    const increment = button.dataset.quantityAction === 'increase' ? 1 : -1;
+    input.value = String(Math.max(0, current + increment));
+    updateExtras({ target: input, type: 'change' });
   });
   document.getElementById('whatsapp').addEventListener('click', event => {
     if (quantityErrors.size === 0) return;
