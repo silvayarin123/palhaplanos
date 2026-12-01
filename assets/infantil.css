@@ -1,0 +1,48 @@
+body.infantil {
+  --paper: #f1f7f5;
+  --card: #fffefa;
+  --ink: #233b35;
+  --muted: #5b7269;
+  --accent: #527c6f;
+  --line: #c6d8cf;
+  --soft: #e7efe8;
+  --selected: #214d40;
+  --selected-text: #fff8e7;
+  --neon: #c9b675;
+  --neon-light: #fff1bd;
+}
+.infantil .plans-section,
+.infantil .extras-section {
+  max-width: 940px;
+}
+.infantil .plans {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 26px;
+}
+.infantil .hero {
+  padding-bottom: 12px;
+}
+.infantil .plan-heading h3 {
+  font-size: clamp(2.6rem,4vw,3.2rem);
+}
+.infantil .plan {
+  padding: 30px;
+}
+.infantil .plan-items {
+  margin-block: 22px 28px;
+}
+.infantil .plan-items li + li {
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .infantil .plans {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .infantil .plan {
+    padding: 26px 24px;
+  }
+  .infantil .hero h1 {
+    font-size: clamp(2.5rem,10vw,3rem);
+  }
+}

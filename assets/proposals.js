@@ -7,7 +7,7 @@
   const formatPrice = value => value === null ? 'Sob consulta' : currency.format(value);
   const selectedExtras = new Set();
   let mode = catalog.defaultMode;
-  let selected = 'brave';
+  let selected = catalog.defaultPlan ?? 'brave';
 
   const cards = [...document.querySelectorAll('[data-plan]')];
   const options = document.getElementById('extra-options');
@@ -82,7 +82,10 @@
       '',
       '*' + (current.pending ? 'Subtotal dos itens com preço' : 'Total') + ':* ' + formatPrice(current.total)
     ];
-    if (current.pending) lines.push('Gostaria de consultar o valor do álbum de fotos.');
+    if (current.pending) {
+      const names = current.extras.filter(extra => extra.price === null).map(extra => extra.name);
+      lines.push('Gostaria de consultar o valor de ' + names.join(', ') + '.');
+    }
     return lines.join('\n');
   }
 
@@ -97,6 +100,10 @@
     document.getElementById('dock-total').textContent = formatPrice(current.total);
     document.getElementById('dock-total-label').textContent = current.pending ? 'Subtotal' : 'Total';
     document.getElementById('pending-price').hidden = !current.pending;
+    if (current.pending) {
+      const names = current.extras.filter(extra => extra.price === null).map(extra => extra.name);
+      document.getElementById('pending-price').textContent = 'O valor de ' + names.join(', ') + ' será informado pela Palha.';
+    }
     document.getElementById('no-extras').hidden = current.extras.length > 0;
     const rows = current.extras.map(extra => {
       const row = create('li');
@@ -109,7 +116,7 @@
     document.getElementById('whatsapp').href = link.href;
   }
 
-  document.querySelector('.coverage').addEventListener('change', event => {
+  document.querySelector('.coverage')?.addEventListener('change', event => {
     if (!catalog.plans[event.target.value]) return;
     mode = event.target.value;
     renderPlans();
