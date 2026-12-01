@@ -6,6 +6,7 @@
   const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const formatPrice = value => value === null ? 'Sob consulta' : currency.format(value);
   const selectedExtras = new Set();
+  const quantities = new Map();
   let mode = catalog.defaultMode;
   let selected = catalog.defaultPlan ?? 'brave';
 
@@ -20,7 +21,9 @@
 
   function quote() {
     const plan = catalog.plans[mode][selected];
-    const extras = availableExtras().filter(extra => selectedExtras.has(extra.id) && !plan.included.includes(extra.id));
+    const extras = availableExtras()
+      .filter(extra => (extra.quantity ? (quantities.get(extra.id) ?? 0) > 0 : selectedExtras.has(extra.id)) && !plan.included.includes(extra.id))
+      .map(extra => extra.quantity ? { ...extra, name: extra.name + ' × ' + quantities.get(extra.id), price: extra.price * quantities.get(extra.id) } : extra);
     const pending = extras.some(extra => extra.price === null);
     const total = plan.price + extras.reduce((sum, extra) => sum + (extra.price ?? 0), 0);
     return { plan, extras, pending, total };
@@ -55,6 +58,23 @@
     options.replaceChildren();
     for (const extra of availableExtras()) {
       const included = plan.included.includes(extra.id);
+      if (extra.quantity) {
+        const row = create('div', 'extra quantity-extra');
+        const label = create('label', 'extra-name', extra.name);
+        const input = create('input', 'extra-quantity');
+        input.type = 'number';
+        input.id = 'quantity-' + extra.id;
+        input.dataset.extra = extra.id;
+        input.min = '0';
+        input.step = '1';
+        input.inputMode = 'numeric';
+        input.value = String(quantities.get(extra.id) ?? 0);
+        input.setAttribute('aria-label', 'Quantidade de horas extras');
+        label.htmlFor = input.id;
+        row.append(label, create('span', 'extra-price', formatPrice(extra.price) + '/hora'), input);
+        options.append(row);
+        continue;
+      }
       const label = create('label', 'extra' + (included ? ' included' : ''));
       const checkbox = create('input');
       checkbox.type = 'checkbox';
@@ -135,12 +155,26 @@
     status.textContent = 'Plano ' + catalog.plans[mode][selected].name + ' selecionado. O botão do WhatsApp já está atualizado.';
   });
 
-  options.addEventListener('change', event => {
-    if (event.target.type !== 'checkbox' || event.target.disabled) return;
-    if (event.target.checked) selectedExtras.add(event.target.value);
-    else selectedExtras.delete(event.target.value);
+  function updateExtras(event) {
+    const input = event.target;
+    if (input.disabled) return;
+    if (input.type === 'number') {
+      const amount = Number(input.value);
+      const quantity = Number.isSafeInteger(amount) && amount >= 0 ? amount : 0;
+      quantities.set(input.dataset.extra, quantity);
+      if (event.type === 'change') input.value = String(quantity);
+    } else if (input.type === 'checkbox') {
+      if (input.checked) selectedExtras.add(input.value);
+      else selectedExtras.delete(input.value);
+    } else {
+      return;
+    }
     renderSummary();
     status.textContent = 'Seleção atualizada. ' + document.getElementById('dock-total-label').textContent + ' ' + document.getElementById('dock-total').textContent;
+  }
+  options.addEventListener('change', updateExtras);
+  options.addEventListener('input', event => {
+    if (event.target.type === 'number') updateExtras(event);
   });
 
   if ('ResizeObserver' in window) {
