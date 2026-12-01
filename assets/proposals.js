@@ -7,6 +7,7 @@
   const formatPrice = value => value === null ? 'Sob consulta' : currency.format(value);
   const selectedExtras = new Set();
   const quantities = new Map();
+  const quantityErrors = new Set();
   let mode = catalog.defaultMode;
   let selected = catalog.defaultPlan ?? 'brave';
 
@@ -59,25 +60,34 @@
     for (const extra of availableExtras()) {
       const included = plan.included.includes(extra.id);
       if (extra.quantity) {
+        quantityErrors.delete(extra.id);
         const row = create('div', 'extra quantity-extra');
         const label = create('label', 'extra-name', extra.name);
         const input = create('input', 'extra-quantity');
         input.type = 'number';
         input.id = 'quantity-' + extra.id;
         input.dataset.extra = extra.id;
+        input.name = extra.id;
+        input.autocomplete = 'off';
         input.min = '0';
         input.step = '1';
         input.inputMode = 'numeric';
         input.value = String(quantities.get(extra.id) ?? 0);
         input.setAttribute('aria-label', 'Quantidade de horas extras');
+        input.setAttribute('aria-describedby', 'error-' + extra.id);
+        input.setAttribute('aria-invalid', 'false');
         label.htmlFor = input.id;
-        row.append(label, create('span', 'extra-price', formatPrice(extra.price) + '/hora'), input);
+        const error = create('p', 'quantity-error', 'Use um número inteiro de horas, a partir de 0.');
+        error.id = 'error-' + extra.id;
+        error.hidden = true;
+        row.append(label, create('span', 'extra-price', formatPrice(extra.price) + '/hora'), input, error);
         options.append(row);
         continue;
       }
       const label = create('label', 'extra' + (included ? ' included' : ''));
       const checkbox = create('input');
       checkbox.type = 'checkbox';
+      checkbox.name = extra.id;
       checkbox.value = extra.id;
       checkbox.checked = included || selectedExtras.has(extra.id);
       checkbox.disabled = included;
@@ -87,6 +97,8 @@
   }
 
   function message(current) {
+    const hasAddedDrone = current.extras.some(extra => extra.id === 'drone');
+    const items = current.plan.items.filter(item => item !== 'Sem drone' || !hasAddedDrone);
     const lines = [
       catalog.greeting,
       '',
@@ -95,7 +107,7 @@
       '*Valor do plano:* ' + formatPrice(current.plan.price),
       '',
       '*O plano inclui:*',
-      ...current.plan.items.map(item => '• ' + item),
+      ...items.map(item => '• ' + item),
       '',
       '*Extras escolhidos:*',
       ...(current.extras.length ? current.extras.map(extra => '• ' + extra.name + ' — ' + formatPrice(extra.price)) : ['Nenhum extra adicionado.']),
@@ -133,7 +145,11 @@
     document.getElementById('selected-extras').replaceChildren(...rows);
     const link = new URL('https://wa.me/5543996769373');
     link.searchParams.set('text', message(current));
-    document.getElementById('whatsapp').href = link.href;
+    const whatsapp = document.getElementById('whatsapp');
+    const invalid = quantityErrors.size > 0;
+    whatsapp.setAttribute('aria-disabled', String(invalid));
+    if (invalid) whatsapp.removeAttribute('href');
+    else whatsapp.href = link.href;
   }
 
   document.querySelector('.coverage')?.addEventListener('change', event => {
@@ -160,9 +176,22 @@
     if (input.disabled) return;
     if (input.type === 'number') {
       const amount = Number(input.value);
-      const quantity = Number.isSafeInteger(amount) && amount >= 0 ? amount : 0;
-      quantities.set(input.dataset.extra, quantity);
-      if (event.type === 'change') input.value = String(quantity);
+      const extra = catalog.extras.find(item => item.id === input.dataset.extra);
+      if (!extra) return;
+      const valid = !input.validity?.badInput && Number.isSafeInteger(amount) && amount >= 0 &&
+        Number.isSafeInteger(amount * extra.price) &&
+        Number.isSafeInteger(quote().total - (quantities.get(extra.id) ?? 0) * extra.price + amount * extra.price);
+      input.setAttribute('aria-invalid', String(!valid));
+      input.parentElement.querySelector('.quantity-error').hidden = valid;
+      if (!valid) {
+        quantityErrors.add(extra.id);
+        renderSummary();
+        status.textContent = 'Use um número inteiro de horas, a partir de 0.';
+        return;
+      }
+      quantityErrors.delete(extra.id);
+      quantities.set(extra.id, amount);
+      if (event.type === 'change') input.value = String(amount);
     } else if (input.type === 'checkbox') {
       if (input.checked) selectedExtras.add(input.value);
       else selectedExtras.delete(input.value);
@@ -175,6 +204,11 @@
   options.addEventListener('change', updateExtras);
   options.addEventListener('input', event => {
     if (event.target.type === 'number') updateExtras(event);
+  });
+  document.getElementById('whatsapp').addEventListener('click', event => {
+    if (quantityErrors.size === 0) return;
+    event.preventDefault();
+    document.getElementById('quantity-' + [...quantityErrors][0]).focus();
   });
 
   if ('ResizeObserver' in window) {
