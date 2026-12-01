@@ -233,3 +233,24 @@ html {scroll-padding-bottom: calc(var(--dock-height) + 20px)}
 
 .coverage span {height: 100%; line-height: 1.25; text-align: center}
 @media (max-width: 760px) {.coverage-options {max-width: 500px}.coverage span {padding: 12px 8px; font-size: .94rem}}
+
+/* Distinct plan cards and a compact bottom contact bar. */
+:root:has(body.wedding),:root:has(body.debutante) {--dock-height: 90px}
+.wedding .plan:not(.selected) {background: #e3d4bb; border: 2px solid #a28b6a; box-shadow: 0 10px 24px #38281218}
+.debutante .plan:not(.selected) {background: #edcbd8; border: 2px solid #ac6f88; box-shadow: 0 10px 24px #58253c18}
+.wedding .plan:not(.selected) .plan-price {background: #fffaf1}
+.debutante .plan:not(.selected) .plan-price {background: #fff3f7}
+:is(.wedding,.debutante) .plan {border-width: 2px}
+:is(.wedding,.debutante) .plan-heading h3 {font-weight: 600}
+:is(.wedding,.debutante) .plans {gap: 28px}
+:is(.wedding,.debutante) .quote-dock {bottom: 0; padding: 8px 0 calc(4px + env(safe-area-inset-bottom)); box-shadow: 0 -3px 14px #00000015}
+:is(.wedding,.debutante) .dock-inner {gap: 6px 24px}
+:is(.wedding,.debutante) .whatsapp {min-height: 44px; padding: 10px 20px}
+@media (max-width: 760px) {
+ :root:has(body.wedding),:root:has(body.debutante) {--dock-height: 120px}
+ :is(.wedding,.debutante) .dock-inner {gap: 6px 12px}
+ :is(.wedding,.debutante) .dock-choice > span,:is(.wedding,.debutante) .dock-value > span {font-size: .72rem; margin-bottom: 1px}
+ :is(.wedding,.debutante) .dock-choice strong {font-size: .9rem}
+ :is(.wedding,.debutante) .dock-value strong {font-size: 1.4rem}
+ :is(.wedding,.debutante) .whatsapp {min-height: 44px}
+}
